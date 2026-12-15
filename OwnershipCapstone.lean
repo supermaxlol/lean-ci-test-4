@@ -93,7 +93,10 @@ new dynamics, bounds or limits are proved here.
 `cap_breaks_joined`, `no_exact_herf_recursion`,
 `bounds_regressions`, `concentration_witness`).
 
-**Status.** PARTIAL. Constant-regime legs only: date-varying
+**Status.** PARTIAL. The finite-index instances
+`[Fintype κ] [Fintype J] [DecidableEq J]` of Stages
+1257–1259 are assumed throughout, as in those stages.
+Constant-regime legs only: date-varying
 issuance rate or rule along the joined path is Stage 1259's
 open item, inherited. The constitution is supplied, not chosen
 (Milestone 3); share-path limits are not infinite-horizon
@@ -117,7 +120,8 @@ open DynamicComputeEquilibriumState
 
 namespace OwnershipCapstone
 
-variable {I κ J : Type*} [Fintype I] [DecidableEq I] [Nonempty I]
+variable {I κ J : Type*} [Fintype I] [DecidableEq I]
+  [Fintype κ] [Fintype J] [DecidableEq J] [Nonempty I]
 
 /-- The supplied primitive set of Milestone 2, listed in full.
 Every field is a supplied item; derived objects (weights,
@@ -210,7 +214,7 @@ theorem ownership_capstone (A : OwnershipAssumptions (I := I)
           ∧ ∀ i, τ / (Fintype.card I : ℝ) ≤ xstar i)
     ∧ (∀ (τ V γi lam : ℝ) (j : I), 0 ≤ τ → τ ≤ 1 → 0 < V →
         0 < γi → lam < 1 →
-        (∑ i, LeviesAndInheritance.grantPerCapita (I := I) τ V)
+        (∑ _i : I, LeviesAndInheritance.grantPerCapita (I := I) τ V)
             = LeviesAndInheritance.levyRevenue τ V
           ∧ (A.x0 j = 0 →
               LeviesAndInheritance.levyStep τ A.x0 j * V
@@ -265,7 +269,7 @@ theorem ownership_capstone (A : OwnershipAssumptions (I := I)
     exact (UnequalPatienceLimit.no_floor_no_interior A.par γ hγ
       A.patience_pos).1 hne
   · intro γi hγi w i hi t
-    exact (ZeroCapitalExit.zero_absorbing_no_grant γi hγi w
+    exact (ZeroCapitalExit.zero_absorbing_no_grant.{_, 0} γi hγi w
       A.x0 i hi).1 t
   · intro γi lam hγi hl0 hl1 i
     have h := ZeroCapitalExit.grant_exit_shares γi lam hγi hl0
@@ -411,7 +415,7 @@ theorem boundaries_m2 :
     exact ConcentrationBounds.cap_breaks_joined par γ hγ hβ x0
       hx0 i hi hmax hq
   · intro γi hγi w x0 i hi t
-    exact (ZeroCapitalExit.zero_absorbing_no_grant γi hγi w x0
+    exact (ZeroCapitalExit.zero_absorbing_no_grant.{_, 0} γi hγi w x0
       i hi).1 t
   · have h := ConcentrationBounds.cap_bounds_vote_not_shares
     exact ⟨h.2.1, h.2.2.1, (h.1 0).2⟩
@@ -515,10 +519,10 @@ theorem worked_example_ownership :
   · exact hsuccval
   · intro i
     have h := hfloor i
-    norm_num at h ⊢
+    norm_num [Fintype.card_fin] at h ⊢
     exact h
   · have h := hexit
-    norm_num at h ⊢
+    norm_num [Fintype.card_fin] at h ⊢
     exact h
 
 #print axioms OwnershipCapstone.worked_example_ownership
