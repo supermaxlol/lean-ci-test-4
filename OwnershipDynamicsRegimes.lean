@@ -739,7 +739,7 @@ theorem r0_floor_bounds_herf
   obtain ⟨hsimplex, hfloor, -, -⟩ :=
     OwnershipShareMap.successor_simplex_floor par V c hlo0 hlo1
       γi hγi x hx
-  exact (ConcentrationBounds.floor_bounds_top (κ := κ) (J := J) hsimplex.1
+  exact (ConcentrationBounds.floor_bounds_top hsimplex.1
     hsimplex.2 hfloor).2.1
 
 #print axioms OwnershipDynamicsRegimes.r0_floor_bounds_herf

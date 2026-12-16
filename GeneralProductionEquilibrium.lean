@@ -653,8 +653,7 @@ theorem innovation_shift {e : EquilibriumEconomy}
   · have hdem : demand e (postInnovationCost e)
         - crsQuantity e
         = e.b * (e.unitCost - postInnovationCost e) := by
-      simp only [demand, crsQuantity]
-      ring
+      simp only [demand, crsQuantity] <;> ring
     rw [hdem, hsave]
     ring
   · intro hcap

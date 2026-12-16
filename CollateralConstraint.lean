@@ -410,7 +410,7 @@ theorem pledgeable_coverage_necessary
 
 /-- Witness toggle: debt allowed, quoted gross rate `3 / 2`,
 cap `1`, pledgeability share `χ = 1 / 2`. -/
-def witnessTerms : DebtRegimeEquilibrium.DebtTerms where
+noncomputable def witnessTerms : DebtRegimeEquilibrium.DebtTerms where
   allowed := true
   grossRate := 3 / 2
   cap := 1
@@ -419,7 +419,7 @@ def witnessTerms : DebtRegimeEquilibrium.DebtTerms where
 /-- Witness operators: land `(0, 2)`, own funds `(0, 0)`,
 amount sought `(1 / 2, 1 / 2)`, gross return `(3 / 2, 3 / 2)`
 — identical returns, differing only in land. -/
-def witnessOp : OperatorFunds (Fin 2) where
+noncomputable def witnessOp : OperatorFunds (Fin 2) where
   landValue := ![0, 2]
   ownFunds := ![0, 0]
   sought := ![1 / 2, 1 / 2]
@@ -428,7 +428,7 @@ def witnessOp : OperatorFunds (Fin 2) where
 /-- Witness subscription market: one household type with saving
 `1 / 2`, retained cash `0`, amount sought `1 / 2` — aggregate
 saving exactly covers the issue. -/
-def witnessMarket :
+noncomputable def witnessMarket :
     EndogenousComputeSubscriptions.SubscriptionMarket (Fin 1)
     where
   saving := ![1 / 2]
