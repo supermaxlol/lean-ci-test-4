@@ -189,7 +189,7 @@ theorem topShare_successor {a Rg g : ℝ}
     constructor
     · simp [successorShares]
     · simp only [successorShares, Matrix.cons_val_one,
-        Matrix.head_cons]
+        Matrix.cons_val_zero]
       linarith
   · have h := ObservableMap.le_topShare
       (successorShares a Rg g) 0
