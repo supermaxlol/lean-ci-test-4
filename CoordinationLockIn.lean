@@ -143,7 +143,7 @@ theorem switchCount_lone_deviation (i : I) :
       = 1 := by
   unfold switchCount
   rw [Fintype.sum_eq_single i (fun j hji => by
-    simp [Function.update_noteq hji])]
+    simp [Function.update_of_ne hji])]
   simp
 
 #print axioms CoordinationLockIn.switchCount_lone_deviation
