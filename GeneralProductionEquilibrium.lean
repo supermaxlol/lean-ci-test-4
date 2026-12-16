@@ -642,8 +642,7 @@ theorem innovation_shift {e : EquilibriumEconomy}
   have hsave : e.unitCost - postInnovationCost e
       = e.unitCost * (1 - 1 / e.step) := by
     unfold postInnovationCost
-    field_simp
-    ring
+    field_simp <;> ring
   have hpos : 0 < e.unitCost * (1 - 1 / e.step) := by
     have h1 : (1 : ℝ) / e.step < 1 := by
       rw [div_lt_one hs]
