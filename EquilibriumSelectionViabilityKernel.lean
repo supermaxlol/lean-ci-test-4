@@ -9,15 +9,15 @@ import WholeDomainSuccessorClosure
 # Equilibrium selection by the viability kernel (Stage 1653)
 
 Roadmap Joint Endogenous Equilibrium 1617--1666, Milestone 44,
-Stage 1653: `EquilibriumSelectionViabilityKernel`. Separate draft; not
-integrated into the formal library and not published. Classified
+Stage 1653: `EquilibriumSelectionViabilityKernel`. Integrated stage; not
+integrated into the formal library. Classified
 COMPOSE by the overlap audit: which joint equilibria lie inside the
 reproductive viability kernel is the new selection statement. The
 kernel itself is imported, never redefined: it is Stage 1324
 `WholeDomainSuccessorClosure.SuccessorViabilityKernel`, the union of
 all Stage 1256 good sets. Drafts 1587--1591 are names only (themselves
 duplicates of Stages 1324/1326) and are not composed. Stage 1246
-`ComputeEquilibriumViability.viable_equilibrium_exists_iff_cumulative`
+`ComputeEquilibriumViability.viable_iff_cumulative_of_supplied_equilibrium`
 is a cumulative cash/shortfall criterion at a Stage 1244 tuple, a
 different tuple from the Stage 1256 endogenous state used here; no
 identification of the two viability notions is supplied or claimed.
@@ -209,10 +209,7 @@ theorem witness_concrete :
 
 end EquilibriumSelectionViabilityKernel
 
-#print axioms
-  EquilibriumSelectionViabilityKernel.joint_equilibrium_selected_iff_kernel
-#print axioms
-  EquilibriumSelectionViabilityKernel.selected_kernel_maximal
-#print axioms
-  EquilibriumSelectionViabilityKernel.feasible_domain_not_selected_NEGATIVE
+#print axioms EquilibriumSelectionViabilityKernel.joint_equilibrium_selected_iff_kernel
+#print axioms EquilibriumSelectionViabilityKernel.selected_kernel_maximal
+#print axioms EquilibriumSelectionViabilityKernel.feasible_domain_not_selected_NEGATIVE
 #print axioms EquilibriumSelectionViabilityKernel.witness_concrete
