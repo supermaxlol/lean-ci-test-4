@@ -373,7 +373,7 @@ permission is not a constitution field the vote can flip. -/
 structure GovernedDebtEquilibrium
     (par : ComputeEquilibriumParams I κ J)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (game : GovernanceGame I) (terms : DebtTerms) where
+    (game : AmendmentBackwardInduction.GovernanceGame I) (terms : DebtTerms) where
   governed : GovernedEquilibrium (P := P) par b game
   debt : ℕ → ℝ
   holdings : I → ℕ → ℝ
@@ -417,7 +417,7 @@ theorem debt_equilibrium_exists
 theorem governed_debt_equilibrium_exists
     (par : ComputeEquilibriumParams I κ J)
     (b : InvariantDomainAndTruncation.DomainBounds)
-    (game : GovernanceGame I) (terms : DebtTerms)
+    (game : AmendmentBackwardInduction.GovernanceGame I) (terms : DebtTerms)
     (governed : GovernedEquilibrium (P := P) par b game)
     {debt : ℕ → ℝ} {holdings : I → ℕ → ℝ}
     {netBorrowing : ℕ → ℝ}
@@ -456,8 +456,8 @@ theorem rate_above_return_no_debt
     hRg (eq.netBorrowing t) (hnb t ht))
   have hgain : borrowGain terms.grossRate Rg (eq.netBorrowing t)
       = 0 := by
-    unfold borrowGain at h0
-    simp at h0
+    rw [show borrowGain terms.grossRate Rg 0 = 0 by
+      unfold borrowGain; ring] at h0
     linarith [hle.1]
   exact (hle.2).1 hgain
 

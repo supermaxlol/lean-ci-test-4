@@ -48,7 +48,7 @@ recovered vote weight.
   amendment-quota floor stabilising (Stage 1289
   `floor_quota_lock`), Stage 1269 transports.
 * `integrity_absorption_nonparalysis`: decisive-adoption
-  constitution paths absorb, the whole electorate is decisive
+  constitution paths staying in the finite menu absorb, the whole electorate is decisive
   at every date, no coalition missing one holder ever is
   (Stage 1289 `entrenchment_headline`). Absorption plus
   non-paralysis, never constancy alone.
@@ -445,7 +445,8 @@ recovering the full holding: (1) the entry floor is authorised
 at every date of the safeguarded access path and the path
 stays in the safeguarded menu; (2) amendment at the
 constitution's quota needs unanimity at every date; (3)
-decisive-adoption constitution paths absorb, the whole
+decisive-adoption constitution paths staying in the finite
+menu absorb, the whole
 electorate is decisive at every date, and no coalition missing
 one holder ever is; (4) the safeguarded menu has a stable
 choice at the floor supermajority rule; (5) identity splitting
@@ -649,7 +650,7 @@ theorem integrity_boundaries :
     (∃ sg : ConstitutionalSafeguards.Safeguards (Fin 3),
       (∀ c ∈ ({AmendmentCycles.cycleA, AmendmentCycles.cycleB,
           AmendmentCycles.cycleC} :
-          Finset ComputeConstitutionalAmendments.Constitution),
+          Set ComputeConstitutionalAmendments.Constitution),
         ConstitutionalSafeguards.Safeguarded sg
           AmendmentCycles.cycleShares c
           ⟨Finset.univ, Finset.univ, 1 / 2, 0⟩) ∧
