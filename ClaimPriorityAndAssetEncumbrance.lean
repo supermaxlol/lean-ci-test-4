@@ -8,7 +8,7 @@ import CreditorPriority
 /-!
 # ClaimPriorityAndAssetEncumbrance (Stage 1554)
 
-TEER roadmap 1517--1616, Stage 1554: `ClaimPriorityAndAssetEncumbrance`. Separate draft, not
+TEER roadmap 1517--1616, Stage 1554: `ClaimPriorityAndAssetEncumbrance`. Integrated stage, not
 integrated into the formal library. Overlap class DUPLICATE-bridge in
 `OVERLAP_AUDIT_1517_1616.md`: the headline content is already proved in
 the existing programme, so this file is reduced to a bridge/interface
@@ -39,11 +39,21 @@ theorem headline {r Ps Pj : ℝ}
     exact hmin
   exact ⟨hle, by rw [hEq]; ring⟩
 
-/-- NEGATIVE boundary for the bridge statement. -/
-theorem short_resources_NEGATIVE :
-    min (10 : ℝ) 5 ≠ 10 := by norm_num
 
-theorem witness_concrete : min (5 : ℝ) 10 = 5 := by norm_num
+/-- NEGATIVE: same priority model as the witness, with the positive
+junior-payment hypothesis dropped. Resources five against senior
+due ten leave the senior claim short. -/
+theorem short_resources_NEGATIVE :
+    ¬ (0 < min (10 : ℝ) (max (5 - 10) 0)) ∧
+    ¬ ((10 : ℝ) ≤ 5) ∧ min (10 : ℝ) 5 ≠ 10 := by
+  norm_num
+
+
+theorem witness_concrete :
+    (5 : ℝ) ≤ 10 ∧ min (5 : ℝ) 10 - 5 = 0 ∧
+    min (5 : ℝ) 10 = 5 := by
+  have h := headline (r := 10) (Ps := 5) (Pj := 10) (by norm_num)
+  exact ⟨h.1, h.2, by norm_num⟩
 
 #print axioms ClaimPriorityAndAssetEncumbrance.headline
 #print axioms ClaimPriorityAndAssetEncumbrance.short_resources_NEGATIVE
