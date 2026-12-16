@@ -171,7 +171,7 @@ theorem both_channels_closed [Nonempty I]
       ∀ i : I, ¬ VotingPower.Decisive x q (Finset.univ \ {i}) := by
   obtain ⟨hlock, hnonpar⟩ :=
     Entrenchment.floor_quota_lock (I := I) x hsum f q hf hqlo hqhi
-  have hfpos : (0 : ℝ) < f := by linarith
+  have hfpos : (0 : ℝ) < f := by linarith [hqlo, hqhi]
   have hx : ∀ i : I, 0 ≤ x i :=
     fun i => le_trans (le_of_lt hfpos) (hf i)
   refine ⟨⟨?_, fun i =>
@@ -180,11 +180,12 @@ theorem both_channels_closed [Nonempty I]
   rintro ⟨S, hdec, hpref⟩
   by_cases hmem : blocker ∈ S
   · exact absurd (hpref blocker hmem) (not_lt_of_ge hblock)
-  · exact hlock blocker
+  · have hdec' : VotingPower.Decisive x q S := hdec
+    exact hlock blocker
       (VotingPower.decisive_mono (ι := I) hx
         (fun j hj => Finset.mem_sdiff.mpr
           ⟨Finset.mem_univ j, fun hji => hmem (hji ▸ hj)⟩)
-        hdec)
+        hdec')
 
 #print axioms GovernanceExit.both_channels_closed
 
@@ -222,7 +223,8 @@ theorem safeguarded_choice_stays [Nonempty I]
   obtain ⟨c, hc, hunb⟩ :=
     ConstitutionalSafeguards.safeguards_stable_choice (I := I)
       menu sg pay x hx hstab hnonempty
-  exact ⟨c, hc, hunb, hstay c hc⟩
+  refine ⟨c, hc, hunb, ?_⟩
+  exact hstay c hc
 
 #print axioms GovernanceExit.safeguarded_choice_stays
 
@@ -248,7 +250,10 @@ theorem exit_threat_disciplines
     VotingRulesOnMenu.Beats
         (VotingRulesOnMenu.supermajorityRule q) pay x c' c ∧
       ∀ i ∈ S, ExitPrimitive.Leaves (pay c) (pay c') exitCost i := by
-  refine ⟨⟨S, hdec, hpref⟩, fun i hi => ?_⟩
+  have hdec' : VotingPower.Decisive
+      ((VotingRulesOnMenu.supermajorityRule q).weights x)
+      (VotingRulesOnMenu.supermajorityRule q).quota S := hdec
+  refine ⟨⟨S, hdec', hpref⟩, fun i hi => ?_⟩
   exact ((ExitPrimitive.leaves_iff_gain_gt (pay c) (pay c')
     exitCost i).1).2 (hcheap i hi)
 
@@ -279,7 +284,7 @@ theorem illiquidity_exit_cost_pos
   have h := (ComputeParticipationAccessGovernance.exit_rights_form
     (ι := I)).2.1 ρ ℓ e φ hshort hφ0 hφ1 he1
   unfold illiquidityExitCost
-  linarith
+  linarith [h]
 
 #print axioms GovernanceExit.illiquidity_exit_cost_pos
 
@@ -393,18 +398,25 @@ theorem safeguard_protects_incumbent :
         (VotingRulesOnMenu.supermajorityRule (3 / 4)) govPay
         govShares {govIncumbent, govChallenger} c) := by
   have hsum : ∑ i, govShares i = 1 := by
-    norm_num [govShares, Finset.sum_const, Finset.card_univ]
+    rw [Fin.sum_univ_three]
+    norm_num [govShares]
   have hfloor : ∀ i : Fin 3, (1 : ℝ) / 3 ≤ govShares i :=
-    fun i => le_rfl
+    fun i => by
+      show (1 : ℝ) / 3 ≤ 1 / 3
+      exact le_rfl
   have hpay0 : govPay govIncumbent 0 = 10 := by
-    norm_num [govPay, govIncumbent]
+    norm_num [govPay, govIncumbent, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
   have hpay2 : govPay govIncumbent 2 = 10 := by
-    norm_num [govPay, govIncumbent]
+    norm_num [govPay, govIncumbent, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
   have hpay1 : govPay govIncumbent 1 = 12 := by
-    norm_num [govPay, govIncumbent]
+    norm_num [govPay, govIncumbent, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons]
   have hchal : ∀ i : Fin 3, govPay govChallenger i = 11 := by
     intro i
-    fin_cases i <;> norm_num [govPay, govChallenger]
+    fin_cases i <;> norm_num [govPay, govChallenger,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
   have hblock : govPay govChallenger 1 ≤ govPay govIncumbent 1 := by
     rw [hchal 1, hpay1]
     norm_num
@@ -414,7 +426,8 @@ theorem safeguard_protects_incumbent :
     intro i
     unfold ExitPrimitive.gain
     rw [hchal i]
-    fin_cases i <;> norm_num [govPay, govIncumbent]
+    fin_cases i <;> norm_num [govPay, govIncumbent,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
   obtain ⟨hboth, hnonpar, hlock⟩ :=
     both_channels_closed (I := Fin 3) govPay govShares hsum
       (1 / 3) (3 / 4) hfloor (by norm_num) (by norm_num)
@@ -425,7 +438,9 @@ theorem safeguard_protects_incumbent :
     unfold VotingPower.weight govShares
     rw [Finset.sum_const, hS]
     norm_num
-  have htot : VotingPower.weight govShares Finset.univ = 1 := hsum
+  have htot : VotingPower.weight govShares Finset.univ = 1 := by
+    unfold VotingPower.weight
+    exact hsum
   have hnotdec : ¬ VotingPower.Decisive govShares (3 / 4) {0, 2} := by
     intro hdec
     unfold VotingPower.Decisive at hdec
@@ -448,9 +463,10 @@ theorem safeguard_protects_incumbent :
         exact lt_irrefl _ (hpref i hi)
       · rw [Finset.not_nonempty_iff_eq_empty] at hS
         subst hS
-        unfold VotingPower.Decisive VotingPower.weight at hdecS
-        simp [govShares, Finset.sum_const, Finset.card_univ] at hdecS
-        norm_num at hdecS
+        have hdecS' : (3 / 4 : ℝ) * (∑ i, govShares i) < 0 :=
+          hdecS
+        rw [hsum] at hdecS'
+        norm_num at hdecS'
     · exact hboth.1 hbeats
   have hlocked : ∀ i : Fin 3, i = 0 ∨ i = 2 →
       ExitPrimitive.LockedIn (govPay govIncumbent)
@@ -562,15 +578,18 @@ theorem governance_exit_witness :
   have hg0 : ExitPrimitive.gain (govPay govIncumbent)
       (govPay govChallenger) 0 = 1 := by
     norm_num [ExitPrimitive.gain, govPay, govIncumbent,
-      govChallenger]
+      govChallenger, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons]
   have hg1 : ExitPrimitive.gain (govPay govIncumbent)
       (govPay govChallenger) 1 = -1 := by
     norm_num [ExitPrimitive.gain, govPay, govIncumbent,
-      govChallenger]
+      govChallenger, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons]
   have hg2 : ExitPrimitive.gain (govPay govIncumbent)
       (govPay govChallenger) 2 = 1 := by
     norm_num [ExitPrimitive.gain, govPay, govIncumbent,
-      govChallenger]
+      govChallenger, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons]
   exact ⟨hboth, hnonpar, hlock, hg0, hg1, hg2⟩
 
 #print axioms GovernanceExit.governance_exit_witness
