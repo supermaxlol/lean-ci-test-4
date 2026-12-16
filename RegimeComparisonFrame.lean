@@ -471,7 +471,7 @@ theorem replacement_not_equilibrium_map :
   rw [hdebt0] at hgap
   unfold DebtRegimeEquilibrium.interestOn at hgap
   norm_num at hgap
-  refine ⟨⟨_, par, menu, b, eq, hdebt, hcap, ?_⟩,
+  refine ⟨⟨Unit, par, menu, b, eq, hdebt, hcap, ?_⟩,
     OwnershipShareMap.vote_cap_changes_rule⟩
   intro hEqCash
   rw [hEqCash] at hgap
@@ -531,7 +531,7 @@ theorem regime_comparison_witness :
   rw [hdebt0] at hgap
   unfold DebtRegimeEquilibrium.interestOn at hgap
   norm_num at hgap
-  refine ⟨⟨_, par, menu, b,
+  refine ⟨⟨Unit, par, menu, b,
     ⟨rfl, rfl, rfl, rfl, rfl⟩, eq, hdebt, hcap, fun t => rfl, rfl, ?_⟩,
     ?_, by norm_num, by norm_num⟩
   · linarith [hsucc]

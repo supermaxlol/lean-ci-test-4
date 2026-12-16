@@ -215,7 +215,8 @@ funding exactly cover the cost. It is a function of the three
 primitives `cost`, `external`, `premium` only; no floor is
 supplied. `funded_iff_threshold` is the statement that this
 number is the exact minimum. -/
-def participationThreshold (cost external premium : ℝ) : ℝ :=
+noncomputable def participationThreshold (cost external
+    premium : ℝ) : ℝ :=
   (cost - external) / premium
 
 #print axioms AccessParticipationAndProtection.participationThreshold
@@ -234,7 +235,7 @@ def minExternal (a b : ℝ) : ℝ :=
 funding on aggregate claims value `V`: `(b - a) / V`. The rate
 actually charged remains supplied (Stage 1261); this is the
 least rate at which a stated protection promise is funded. -/
-def minLevyRate (a b V : ℝ) : ℝ :=
+noncomputable def minLevyRate (a b V : ℝ) : ℝ :=
   (b - a) / V
 
 #print axioms AccessParticipationAndProtection.minLevyRate

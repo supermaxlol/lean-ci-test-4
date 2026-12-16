@@ -296,8 +296,9 @@ as a prediction. -/
 theorem investment_r1_mono_chi {χ₁ χ₂ : ℝ} (hχ : χ₁ ≤ χ₂)
     (own land sought : ℝ) (hland : 0 ≤ land) :
     investmentR1At own χ₁ land sought
-      ≤ investmentR1At own χ₂ land sought :=
-  max_le_max le_rfl (min_le_min le_rfl
+      ≤ investmentR1At own χ₂ land sought := by
+  unfold investmentR1At borrowingBoundAt
+  exact max_le_max le_rfl (min_le_min le_rfl
     (add_le_add_left
       (mul_le_mul_of_nonneg_right hχ hland) own))
 
@@ -307,8 +308,9 @@ theorem investment_r1_mono_land {land₁ land₂ : ℝ}
     (hland : land₁ ≤ land₂)
     (own χ sought : ℝ) (hχ : 0 ≤ χ) :
     investmentR1At own χ land₁ sought
-      ≤ investmentR1At own χ land₂ sought :=
-  max_le_max le_rfl (min_le_min le_rfl
+      ≤ investmentR1At own χ land₂ sought := by
+  unfold investmentR1At borrowingBoundAt
+  exact max_le_max le_rfl (min_le_min le_rfl
     (add_le_add_left
       (mul_le_mul_of_nonneg_left hland hχ) own))
 
