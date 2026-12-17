@@ -2,6 +2,9 @@
 Copyright (c) 2026 Shehzad Ahmed. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shehzad Ahmed
+
+**Batch F hollow audit.** PARTIAL assembly of supplied parts. The Stage 1193 economy, joint kernel, law, cash, dispatch and sharing data are supplied and packed. Stage 1195 stationary aggregates are now bound to the assembled economy in `stationary_aggregates_of_assembled_economy`. The supplied law field and the joint kernel are still not linked to that stationary law. Those links are OPEN. Worked example is arithmetic, not a structure witness.
+
 -/
 import ComputeDemandMarkovProcess
 import ComputeTechnologyMarkovShocks
@@ -13,11 +16,12 @@ import StochasticWorkerOwnerGEPartialDepreciation
 import ComputeIncomeRiskSharing
 import EndogenousReproducingEconomy
 import StochasticOwnerWorkerGE
+import StationaryDistributionComputeGE
 
 /-!
 # Stochastic productive compute general equilibrium (Stage 1196, Wave 5 capstone)
 
-Assembly stage: the stochastic counterpart of Stage 1186's endogenous
+Assembly of supplied parts: the stochastic counterpart of Stage 1186's endogenous
 reproducing economy, and the v2.33 gate stage. Wave 4 closed at Stage
 1186 with a deterministic economy that reproduces itself from its own
 saving and retained cash. Wave 5 put that economy under finite-state
@@ -55,13 +59,12 @@ risk-sharing leg data carried as fields, and the leg-specific plans,
 prices and bounds in each theorem. **Derived:** the assembly, the
 acceptance table, the worked two-state example, and the regressions.
 
-* `stochastic_economy_exists_restricted`: in the restricted form —
+* `assembly_of_supplied_stochastic_parts`: assembly only, not existence from primitives. In the restricted form,
   log households, partial depreciation, finite Markov shocks — the
   supplied Stage 1193 construction assembles into a
   `StochasticComputeEconomy` whose dispatch is cost-minimal in every
   state and whose solvency quantifiers chain pathwise, then
-  stationary-law, then in expectation. Existence is by the explicit
-  policy construction of Stage 1193, not by a fixed-point theorem.
+  stationary-law, then in expectation. The Stage 1193 economy and all leg data are supplied. No joint kernel, stationary law, cash, dispatch or sharing leg is derived or linked to that economy here.
 * `acceptance_tests_stochastic`: the milestone C acceptance table.
   Clearing on every history with the compute bill `γ * Y` state by
   state (pathwise), the state-contingent saving share (pathwise),
@@ -106,6 +109,12 @@ acceptance table, the worked two-state example, and the regressions.
   expected welfare for concave utility (Stage 1194's convex-order /
   Jensen leg), with equality when consumption is state-independent.
   The gain from contingent contracts is quantified, not asserted.
+* `stationary_aggregates_of_assembled_economy` (composition): Stage
+  1195 gives a stationary law for the assembled economy technology
+  kernel. Mean rent, mean wage bill and mean compute bill exhaust
+  mean output. The acceptance clearing identity holds on every
+  history for the same economy. The supplied law field is not shown
+  to be this stationary law. That link is OPEN.
 * `no_complete_stochastic_economy_claim` (NEGATIVE): the strengthenings
   that a complete stochastic economy claim would need are each false
   in general — expected solvency does not give pathwise solvency,
@@ -117,7 +126,8 @@ acceptance table, the worked two-state example, and the regressions.
   risk by ownership remain open or false, each named in the stage
   note with the stage that would close it.
 
-**Built on.** Stages 1187–1194 as above; Stage 1186
+**Built on.** Stages 1187–1195 as above, including Stage 1195
+(`StationaryAggregates`, `stationary_aggregates_exist`); Stage 1186
 (`worked_example_wave4`, the deterministic assembly this stage
 generalises); Stage 1184 (`Wave4Eq`, inside Stage 1186); Stage 1132
 (`wage_risk`, full depreciation); Stage 1111 (`log_neutral`, via
@@ -128,11 +138,11 @@ supply named arguments.
 **Status: PARTIAL.** Assembly in restricted form, as designed: log
 pathwise core, CRRA only as saving-sign legs, finite states, no
 measure on histories, no invariant law for capital, no general CRRA
-stochastic existence. The stationary-aggregate leg is carried by
-Stages 1187 and 1188 stationary means joined to the supplied law;
-Stage 1195's stationary-distribution module is not yet drafted, so it
-is not imported here and its aggregates slot into this structure when
-it lands.
+stochastic existence. Stage 1195 stationary aggregates are bound to
+the assembled economy in
+`stationary_aggregates_of_assembled_economy`. Acceptance stationary
+legs state that some law exists. They do not state stationarity of
+`econ.μ` for the economy kernels. That link is OPEN.
 
 **Not claimed.** That ownership or dividends insure wage risk.
 General stochastic general-equilibrium existence. An invariant
@@ -188,15 +198,12 @@ structure StochasticComputeEconomy (S ι J : Type*) [Fintype S] [Fintype ι]
   L_pos : ∀ h t, 0 < ge.L h t
   C_pos : ∀ h t, 0 < ge.C h t
 
-/-- **Existence in restricted form.** Given the Stage 1193 policy
+/-- **Assembly of supplied stochastic parts.** Given the Stage 1193 policy
 construction (log households, partial depreciation, finite Markov
 shocks) and supplied joint kernel, law, cash, dispatch and sharing
-data, the assembly exists, its dispatch is cost-minimal in every
-state, and its solvency quantifiers chain pathwise, then
-stationary-law, then in expectation. Existence is by explicit
-construction, not by a fixed-point theorem; Stage 1046's general
-existence item stays open. -/
-theorem stochastic_economy_exists_restricted
+data, the supplied parts pack into the structure, dispatch is cost-minimal in every
+state by the supplied dispatch leg, and solvency quantifiers chain by the generic Stage 1192 result. This is not existence from primitives. Stage 1046 general existence stays OPEN. -/
+theorem assembly_of_supplied_stochastic_parts
     (ge : StochasticWorkerOwnerGEPartialDepreciation.StochGE S ι)
     (joint : S × S → S × S → ℝ)
     (hjoint : StochasticEconomy.Stochastic joint)
@@ -665,9 +672,76 @@ theorem no_complete_stochastic_economy_claim (xflip : ℝ)
     CorrelatedComputeShockLaw.correlation_not_hedge_by_default,
     MarkovShocks.no_convergence_flip hxflip⟩
 
+/-- **Stationary aggregates of the assembled economy (composition).**
+Stage 1195 `stationary_aggregates_exist` is applied to the technology
+kernel of the assembled economy. Rent, wage bill, compute bill and
+output are read from its Stage 1193 economy at the constant history
+of each state. Stage 1193 clearing supplies statewise exhaustion.
+The acceptance clearing identity holds on every history for the same
+economy. The supplied law field `econ.μ` is not shown to be the
+stationary law. That link is OPEN. -/
+theorem stationary_aggregates_of_assembled_economy [Nonempty S]
+    (econ : StochasticComputeEconomy S ι J) :
+    ∃ μ : S → ℝ, MarkovStationary.Law μ ∧
+      InvariantLaws.Stationary econ.tech.P μ ∧
+      StationaryDistributionComputeGE.StationaryAggregates μ
+          (fun s => ComputeAugmentedProduction.rentC
+              (econ.ge.tech.A s) econ.ge.α econ.ge.γ
+              (econ.ge.K (fun _ => s) 0) (econ.ge.L (fun _ => s) 0)
+              (econ.ge.C (fun _ => s) 0) * econ.ge.K (fun _ => s) 0)
+        + StationaryDistributionComputeGE.StationaryAggregates μ
+            (fun s => ComputeAugmentedProduction.wageC
+                (econ.ge.tech.A s) econ.ge.α econ.ge.γ
+                (econ.ge.K (fun _ => s) 0) (econ.ge.L (fun _ => s) 0)
+                (econ.ge.C (fun _ => s) 0) * econ.ge.L (fun _ => s) 0)
+        + StationaryDistributionComputeGE.StationaryAggregates μ
+            (fun s => ComputeAugmentedProduction.rC
+                (econ.ge.tech.A s) econ.ge.α econ.ge.γ
+                (econ.ge.K (fun _ => s) 0) (econ.ge.L (fun _ => s) 0)
+                (econ.ge.C (fun _ => s) 0) * econ.ge.C (fun _ => s) 0)
+      = StationaryDistributionComputeGE.StationaryAggregates μ
+          (fun s => StochasticWorkerOwnerGEPartialDepreciation.outPath
+            econ.ge (fun _ => s) 0) ∧
+      ∀ h t,
+        ComputeAugmentedProduction.rentC (econ.ge.tech.A (h t)) econ.ge.α
+            econ.ge.γ (econ.ge.K h t) (econ.ge.L h t) (econ.ge.C h t)
+          * econ.ge.K h t
+        + ComputeAugmentedProduction.wageC (econ.ge.tech.A (h t)) econ.ge.α
+            econ.ge.γ (econ.ge.K h t) (econ.ge.L h t) (econ.ge.C h t)
+          * econ.ge.L h t
+        + ComputeAugmentedProduction.rC (econ.ge.tech.A (h t)) econ.ge.α
+            econ.ge.γ (econ.ge.K h t) (econ.ge.L h t) (econ.ge.C h t)
+          * econ.ge.C h t
+        = StochasticWorkerOwnerGEPartialDepreciation.outPath
+            econ.ge h t := by
+  have hclear :=
+    StochasticWorkerOwnerGEPartialDepreciation.clearing_every_history
+      econ.ge econ.hθ0 econ.hθ1 econ.hp econ.K_pos econ.L_pos econ.C_pos
+  have hexhaust : ∀ s,
+      ComputeAugmentedProduction.rentC (econ.ge.tech.A s) econ.ge.α
+          econ.ge.γ (econ.ge.K (fun _ => s) 0) (econ.ge.L (fun _ => s) 0)
+          (econ.ge.C (fun _ => s) 0) * econ.ge.K (fun _ => s) 0
+        + ComputeAugmentedProduction.wageC (econ.ge.tech.A s) econ.ge.α
+            econ.ge.γ (econ.ge.K (fun _ => s) 0) (econ.ge.L (fun _ => s) 0)
+            (econ.ge.C (fun _ => s) 0) * econ.ge.L (fun _ => s) 0
+        + ComputeAugmentedProduction.rC (econ.ge.tech.A s) econ.ge.α
+            econ.ge.γ (econ.ge.K (fun _ => s) 0) (econ.ge.L (fun _ => s) 0)
+            (econ.ge.C (fun _ => s) 0) * econ.ge.C (fun _ => s) 0
+      = StochasticWorkerOwnerGEPartialDepreciation.outPath
+          econ.ge (fun _ => s) 0 :=
+    fun s => (hclear.1 (fun _ => s) 0).2.2.2
+  obtain ⟨μ, hμ, hstat, hsum, -, -, -⟩ :=
+    StationaryDistributionComputeGE.stationary_aggregates_exist
+      econ.ge.tech.P econ.ge.tech.hP _ _ _ _ hexhaust
+  have hstat' : InvariantLaws.Stationary econ.tech.P μ := by
+    rw [econ.tech_eq]
+    exact hstat
+  exact ⟨μ, hμ, hstat', hsum,
+    (acceptance_tests_stochastic econ).1⟩
+
 end StochasticProductiveComputeGE
 
-#print axioms StochasticProductiveComputeGE.stochastic_economy_exists_restricted
+#print axioms StochasticProductiveComputeGE.assembly_of_supplied_stochastic_parts
 #print axioms StochasticProductiveComputeGE.acceptance_tests_stochastic
 #print axioms StochasticProductiveComputeGE.euler_and_precautionary_leg
 #print axioms StochasticProductiveComputeGE.boundaries_stochastic
@@ -675,3 +749,4 @@ end StochasticProductiveComputeGE
 #print axioms StochasticProductiveComputeGE.regressions
 #print axioms StochasticProductiveComputeGE.welfare_leg
 #print axioms StochasticProductiveComputeGE.no_complete_stochastic_economy_claim
+#print axioms StochasticProductiveComputeGE.stationary_aggregates_of_assembled_economy
