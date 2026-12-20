@@ -192,7 +192,7 @@ theorem witness_cost_demand :
   have hsupply : supply witnessPlan = 2 := by
     norm_num [supply, witnessPlan]
   rw [hfloor, hsupply]
-  unfold aggregate
+  unfold PrimaryCRRAFormation.aggregate
   rw [Fin.sum_univ_two]
   linarith [hdem 0, hdem 1]
 
@@ -241,11 +241,12 @@ theorem formation_then_continuation_NEGATIVE :
   have hclear : (∑ i : Fin 2, a i) = 2 := by
     have h := he.clearing
     norm_num [supply, witnessPlan] at h
+    rw [Fin.sum_univ_two]
     exact h
   have hres : (∑ i : Fin 2,
       resources witnessPlan witnessEconomy a 0 100 i) = -95 := by
-    norm_num [resources, unitLoss, witnessPlan, witnessEconomy, supply,
-      Fin.sum_univ_two] at hclear ⊢
+    norm_num [resources, unitLoss, witnessPlan, witnessEconomy, witnessHousehold,
+      supply, Fin.sum_univ_two] at hclear ⊢
     linarith
   have hpos : 0 < ∑ i : Fin 2, c2 i :=
     Finset.sum_pos (fun i _ => he2.consumption_positive i)
