@@ -258,7 +258,7 @@ theorem profit_share_audits_witness :
   have hIC : IC (![1, 4] : Fin 2 → ℝ)
       (fun s => (1 / 2 : ℝ) * (![1, 4] : Fin 2 → ℝ) s) {0} := by
     intro s s' hs' h
-    fin_cases s <;> fin_cases s' <;> simp at hs' <;> norm_num at h ⊢
+    fin_cases s <;> fin_cases s' <;> simp at hs' <;> norm_num
   have hLL : LL (![1, 4] : Fin 2 → ℝ)
       (fun s => (1 / 2 : ℝ) * (![1, 4] : Fin 2 → ℝ) s) := by
     intro s
