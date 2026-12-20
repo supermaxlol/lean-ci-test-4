@@ -421,7 +421,7 @@ theorem witness_unique_N_band :
       (fun t => if t = 0 then ![1 / 2048, 1 / 3072] else fun _ => 6 / 7)
       (fun t => if t = 0 then 2048 else 1) ∧
     (∀ j < 2, 0 < (fun t => if t = 0 then (2048 : ℝ) else 1) j) ∧
-    (∀ h : Fin 2, 0 ≤ ![1, 2] h) ∧
+    (∀ h : Fin 2, 0 ≤ ![(1 : ℝ), 2] h) ∧
     (∀ h : Fin 2, 0 ≤ ![1 / 2048, 1 / 3072] h) ∧
     (0 ≤ (1 : ℝ)) ∧ (0 ≤ amp 1 2) ∧ (0 ≤ 1 * 2 * (6 / 7 : ℝ)) ∧
     (0 < (11 / 10 : ℝ)) ∧
@@ -502,7 +502,7 @@ theorem witness_unique_N_band :
         norm_num [B, Fin.sum_univ_two]
   have hQ : ∀ j < 2, 0 < (fun t => if t = 0 then (2048 : ℝ) else 1) j :=
     fun j hj => by interval_cases j <;> norm_num
-  have hb : ∀ h : Fin 2, 0 ≤ ![1, 2] h :=
+  have hb : ∀ h : Fin 2, 0 ≤ ![(1 : ℝ), 2] h :=
     fun h => by fin_cases h <;> norm_num
   have hx0 : ∀ h : Fin 2, 0 ≤ ![1 / 2048, 1 / 3072] h :=
     fun h => by fin_cases h <;> norm_num
